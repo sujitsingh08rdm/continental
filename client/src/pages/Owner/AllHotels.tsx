@@ -270,7 +270,7 @@ const AllHotels = () => {
         </div>
       </div>
       {selectedHotel && (
-        <div className="overflow-auto fixed inset-0 z-50 bg-gray-50 opacity-99 transition-all duration-300">
+        <div className="overflow-auto fixed inset-0 z-50 bg-indigo-50 opacity-99 transition-all duration-300">
           <div className="max-w-5xl mx-auto">
             <div className="mt-12  border-b flex items-center justify-between">
               <div className="p-4">
@@ -391,7 +391,7 @@ const AllHotels = () => {
                   </button>
                   <button
                     onClick={handleCancel}
-                    className="px-5 py-2 bg-indigo-300 text-white font-medium rounded-lg"
+                    className="px-5 py-2 bg-gray-400 text-white font-medium rounded-lg"
                   >
                     Cancel
                   </button>

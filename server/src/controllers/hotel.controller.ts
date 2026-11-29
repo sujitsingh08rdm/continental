@@ -83,6 +83,24 @@ export const getHotels = async (_req: Request, res: Response) => {
   }
 };
 
+export const searchHotelByKeyword = async (
+  req: SessionInterface,
+  res: Response,
+) => {
+  if (!req.user) {
+    throw TryError("Unauthorized", 401);
+  }
+  const { id } = req.user;
+  const hotels = await HotelService.searchHotelByKeyword(
+    id.toString(),
+    req.query.keyword as string,
+  );
+
+  res
+    .status(200)
+    .json({ message: "Searched All Hotels for Owner", hotels, success: true });
+};
+
 export const deleteHotel = async (req: Request, res: Response) => {
   try {
     const { hotelId } = req.params;

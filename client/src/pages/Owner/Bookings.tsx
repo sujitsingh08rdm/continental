@@ -81,7 +81,10 @@ const Bookings = () => {
                     <div className="col-span-1 md:col-span-5">
                       <div className="flex gap-4">
                         <img
-                          src={`http://localhost:8080/images/${booking.room.images[0]}`}
+                          src={
+                            `http://localhost:8080/images/${booking.room.images[0]}` || 
+                            ""
+                          }
                           alt={booking.room.roomType}
                           className="w-20 h-16 md:w-24 md:h-20 rounded-lg object-cover shrink-0"
                         />

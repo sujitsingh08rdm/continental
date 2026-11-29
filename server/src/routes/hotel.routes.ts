@@ -4,6 +4,7 @@ import {
   getHotels,
   getOwnerHotels,
   registerHotel,
+  searchHotelByKeyword,
   updateHotel,
 } from "../controllers/hotel.controller";
 import { AuthMiddleware, isOwner } from "../middlewares/auth.middleware";
@@ -20,6 +21,7 @@ HotelRouter.post(
 );
 HotelRouter.get("/get", AuthMiddleware, isOwner, getOwnerHotels);
 HotelRouter.get("/get-all", getHotels);
+HotelRouter.get("/search", AuthMiddleware, searchHotelByKeyword);
 HotelRouter.put("/update/:hotelId", AuthMiddleware, isOwner, updateHotel);
 HotelRouter.delete("/delete/:hotelId", AuthMiddleware, isOwner, deleteHotel);
 

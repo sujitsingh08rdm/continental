@@ -17,8 +17,7 @@ export const chat = async (prompt: keyof typeof functions) => {
     const tool = assistantMessage.tool_calls?.[0];
     if (tool) {
       const functionName = tool.function.name as keyof typeof functions;
-      const args = JSON.parse(tool.function.arguments);
-      const data = await functions[functionName](args);
+      const data = await functions[functionName]();
       return data;
     } else {
       return assistantMessage.content;

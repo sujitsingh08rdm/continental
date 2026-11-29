@@ -13,6 +13,18 @@ export const addRoom = async (payload: any) => {
   }
 };
 
+export const editRoom = async (roomId: any, payload: any) => {
+  try {
+    await Room.findByIdAndUpdate(roomId, payload);
+    return { message: "Room updated" };
+  } catch (error) {
+    if (error instanceof Error) {
+      throw new Error(error.message);
+    }
+    throw error;
+  }
+};
+
 export const getOwnerRooms = async (id: string) => {
   try {
     // 1. Find hotels owned by the logged-in user
@@ -45,6 +57,32 @@ export const getAllRoom = async () => {
         populate: { path: "owner", select: "name email" },
       })
       .exec();
+
+    return rooms;
+  } catch (error) {
+    if (error instanceof Error) {
+      throw new Error(error.message);
+    }
+    throw error;
+  }
+};
+
+export const searchRoomByKeyword = async (userId: string, keyword: string) => {
+  try {
+    const searchRegex = new RegExp(keyword.trim(), "i");
+
+    // 1. Find hotels belonging to this owner
+    const hotels = await Hotel.find({
+      owner: userId,
+    }).select("_id");
+
+    const hotelIds = hotels.map((hotel) => hotel._id);
+
+    // 2. Search rooms belonging to those hotels
+    const rooms = await Room.find({
+      hotel: { $in: hotelIds },
+      roomType: searchRegex,
+    }).populate("hotel", "hotelName");
 
     return rooms;
   } catch (error) {
