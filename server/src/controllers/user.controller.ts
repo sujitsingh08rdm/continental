@@ -1,6 +1,5 @@
 import { Request, Response } from "express";
 import { CatchError, TryError } from "../utils/error";
-import User from "../models/user.model";
 
 import { SessionInterface } from "../middlewares/auth.middleware";
 import * as UserService from "../services/user.service";
@@ -22,7 +21,12 @@ export const login = async (req: Request, res: Response) => {
       httpOnly: true,
       maxAge: 24 * 60 * 60 * 1000,
     });
-    res.json({ message: result.message, success: true });
+
+    res.json({
+      message: result.message,
+      user: result.updatedUser,
+      success: true,
+    });
   } catch (error) {
     CatchError(error, res);
   }

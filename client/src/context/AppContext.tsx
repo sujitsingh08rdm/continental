@@ -1,7 +1,6 @@
 import { createContext, useEffect, useState } from "react";
 import type { ChildrenInterface } from "../types/ChildrenInterface";
 import { useNavigate, type NavigateFunction } from "react-router-dom";
-import { hotelsData, roomsData } from "../assets/assets.js";
 import ClientCatchError from "../utils/ClientCatchError.js";
 import httpRequest from "../utils/httpRequest.js";
 import toast from "react-hot-toast";
@@ -22,8 +21,8 @@ export const AppContext = createContext<AppContextInterface | null>(null);
 
 const AppContextProvider = ({ children }: ChildrenInterface) => {
   const navigate = useNavigate();
-  const [user, setUser] = useState(null);
-  const [owner, setOwner] = useState(null);
+  const [user, setUser] = useState<null | boolean>(null);
+  const [owner, setOwner] = useState<null | boolean>(null);
   const [hotelData, setHotelData] = useState([]);
   const [roomData, setRoomData] = useState([]);
 
@@ -63,7 +62,6 @@ const AppContextProvider = ({ children }: ChildrenInterface) => {
       const { data } = await httpRequest.get("/api/room/get-all");
       if (data.success) {
         setRoomData(data.rooms);
-        toast.success(data.message);
       } else {
         toast.error(data.message);
       }

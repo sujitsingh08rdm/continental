@@ -1,18 +1,32 @@
-import { useContext, useEffect, useState } from "react";
+import {
+  useContext,
+  useEffect,
+  useState,
+  type ChangeEvent,
+  type SyntheticEvent,
+} from "react";
 import { AppContext } from "../../context/AppContext.js";
-import { MapPin, StarIcon } from "lucide-react";
+import { MapPin, Pencil, StarIcon, Trash, X } from "lucide-react";
 import ClientCatchError from "../../utils/ClientCatchError.js";
 import httpRequest from "../../utils/httpRequest.js";
 import toast from "react-hot-toast";
 
 const AllHotels = () => {
+  const [hotelData, setHotelData] = useState([]);
+  const [selectedHotel, setSelectedHotel] = useState<any>(null);
+  const [hotelFormData, setHotelFormData] = useState({
+    hotelName: "",
+    hotelAddress: "",
+    rating: "",
+    price: "",
+    amenities: "",
+  });
+
   const context = useContext(AppContext);
   if (!context) {
     throw new Error("Conext Not Mounted");
   }
   const { navigate } = context;
-
-  const [hotelData, setHotelData] = useState([]);
 
   const fetchOwnerHotels = async () => {
     try {
@@ -39,7 +53,6 @@ const AllHotels = () => {
     try {
       const { data } = await httpRequest.delete(`/api/hotel/delete/${id}`);
       if (data.success) {
-        toast.success(data.message);
         fetchOwnerHotels();
       } else {
         toast.error(data.message);
@@ -48,6 +61,57 @@ const AllHotels = () => {
       toast.error(error.message);
       ClientCatchError(error);
     }
+  };
+
+  const handleChange = (
+    e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
+  ) => {
+    const { name, value } = e.target;
+    setHotelFormData((prev) => ({ ...prev, [name]: value }));
+  };
+
+  const handleCancel = () => {
+    setHotelFormData({
+      hotelName: "",
+      hotelAddress: "",
+      rating: "",
+      price: "",
+      amenities: "",
+    });
+    setSelectedHotel(null);
+  };
+
+  const handleSubmit = async (e: SyntheticEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    try {
+      const { data } = await httpRequest.put(
+        `api/hotel/update/${selectedHotel}`,
+        hotelFormData,
+      );
+      if (data.success) {
+        toast.success("Hotel Details Updated");
+        handleCancel();
+        fetchOwnerHotels();
+      } else {
+        toast.error(data.message);
+      }
+    } catch (error) {
+      if (error instanceof Error) {
+        toast.error(error.message);
+      }
+      ClientCatchError(error);
+    }
+  };
+
+  const handleEditModel = (hotel: any) => {
+    setSelectedHotel(hotel._id);
+    setHotelFormData({
+      hotelName: hotel.hotelName,
+      hotelAddress: hotel.hotelAddress,
+      price: String(hotel.price),
+      rating: String(hotel.rating),
+      amenities: hotel.amenities,
+    });
   };
 
   useEffect(() => {
@@ -180,12 +244,23 @@ const AllHotels = () => {
                       </div>
                     </td>
                     <td>
-                      <button
-                        onClick={() => deleteHotel(hotel._id)}
-                        className="bg-red-500 text-white py-1 px-4 rounded-full cursor-pointer"
-                      >
-                        Delete
-                      </button>
+                      <div className="flex flex-row gap-2 items-center justify-center">
+                        <button
+                          onClick={() => {
+                            handleEditModel(hotel);
+                          }}
+                          className="bg-indigo-500 text-white p-2
+                          rounded-full cursor-pointer text-sm"
+                        >
+                          <Pencil size={18} />
+                        </button>
+                        <button
+                          onClick={() => deleteHotel(hotel._id)}
+                          className="bg-red-500 text-sm text-white p-2 rounded-full cursor-pointer"
+                        >
+                          <Trash size={18} />
+                        </button>
+                      </div>
                     </td>
                   </tr>
                 ))}
@@ -194,6 +269,138 @@ const AllHotels = () => {
           </div>
         </div>
       </div>
+      {selectedHotel && (
+        <div className="overflow-auto fixed inset-0 z-50 bg-gray-50 opacity-99 transition-all duration-300">
+          <div className="max-w-5xl mx-auto">
+            <div className="mt-12  border-b flex items-center justify-between">
+              <div className="p-4">
+                <h2 className="text-2xl font-semibold text-gray-800">
+                  Edit an Hotel
+                </h2>
+                <p className="text-xs text-gray-600">
+                  Update your hotel information
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => handleCancel()}
+                className="rounded-full p-4 hover:bg-gray-100 cursor-pointer"
+              >
+                <X size={24} />
+              </button>
+            </div>
+            <div className="py-10 flex flex-col justify-between">
+              <form
+                onSubmit={handleSubmit}
+                className="md:p-10 p-4 space-y-5 max-w-lg"
+              >
+                <div className="flex flex-col gap-1 max-w-md">
+                  <label
+                    className="text-base font-medium"
+                    htmlFor="product-name"
+                  >
+                    Hotel Name
+                  </label>
+                  <input
+                    id="product-name"
+                    type="text"
+                    name="hotelName"
+                    value={hotelFormData.hotelName}
+                    onChange={handleChange}
+                    placeholder="Type here"
+                    className="outline-none md:py-2.5 py-2 px-3 rounded border border-gray-500/40"
+                    required
+                  />
+                </div>
+                <div className="flex flex-col gap-1 max-w-md">
+                  <label
+                    className="text-base font-medium"
+                    htmlFor="hotel-address"
+                  >
+                    Hotel Address
+                  </label>
+                  <input
+                    id="hotel-address"
+                    type="text"
+                    name="hotelAddress"
+                    value={hotelFormData.hotelAddress}
+                    onChange={handleChange}
+                    placeholder="Type here"
+                    className="outline-none md:py-2.5 py-2 px-3 rounded border border-gray-500/40"
+                    required
+                  />
+                </div>
+                <div className="flex items-center gap-5 flex-wrap">
+                  <div className="flex-1 flex flex-col gap-1 w-32">
+                    <label
+                      className="text-base font-medium"
+                      htmlFor="hotel-rating"
+                    >
+                      Rating
+                    </label>
+                    <input
+                      id="hotel-rating"
+                      type="number"
+                      name="rating"
+                      value={hotelFormData.rating}
+                      onChange={handleChange}
+                      className="outline-none md:py-2.5 py-2 px-3 rounded border border-gray-500/40"
+                      required
+                    />
+                  </div>
+                </div>
+                <div className="flex items-center gap-5 flex-wrap">
+                  <div className="flex-1 flex flex-col gap-1 w-32">
+                    <label
+                      className="text-base font-medium"
+                      htmlFor="hotel-price"
+                    >
+                      Price
+                    </label>
+                    <input
+                      id="hotel-price"
+                      type="number"
+                      name="price"
+                      value={hotelFormData.price}
+                      onChange={handleChange}
+                      className="outline-none md:py-2.5 py-2 px-3 rounded border border-gray-500/40"
+                      required
+                    />
+                  </div>
+                </div>
+                <div className="flex flex-col gap-1 max-w-md">
+                  <label
+                    className="text-base font-medium"
+                    htmlFor="hotel-amenities"
+                  >
+                    Hotel Amenities
+                  </label>
+                  <textarea
+                    id="hotel-amenities"
+                    name="amenities"
+                    value={hotelFormData.amenities}
+                    onChange={handleChange}
+                    rows={4}
+                    className="outline-none md:py-2.5 py-2 px-3 rounded border border-gray-500/40 resize-none"
+                    placeholder="Type here"
+                  ></textarea>
+                </div>
+                <div className="space-x-4">
+                  <button className="px-5 py-2 bg-primary text-white font-medium rounded-lg">
+                    Edit Details
+                  </button>
+                  <button
+                    onClick={handleCancel}
+                    className="px-5 py-2 bg-indigo-300 text-white font-medium rounded-lg"
+                  >
+                    Cancel
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 };

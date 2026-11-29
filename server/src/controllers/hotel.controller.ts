@@ -1,5 +1,4 @@
 import { Request, Response } from "express";
-import { Hotel } from "../models/hotel.model";
 import { CatchError, TryError } from "../utils/error";
 import { SessionInterface } from "../middlewares/auth.middleware";
 import * as HotelService from "../services/hotel.service";
@@ -37,13 +36,33 @@ export const registerHotel = async (req: SessionInterface, res: Response) => {
   }
 };
 
+export const updateHotel = async (req: SessionInterface, res: Response) => {
+  try {
+    if (!req.user) {
+      throw TryError("Unauthorized", 401);
+    }
+    const { id } = req.user;
+    if (!id) {
+      throw TryError("Unauthorized", 401);
+    }
+
+    const payload = req.body;
+    const { hotelId } = req.params;
+
+    const result = await HotelService.updateHotel(hotelId, payload);
+    res.status(200).json({ ...result, success: true });
+  } catch (error) {
+    CatchError(error, res);
+  }
+};
+
 export const getOwnerHotels = async (req: SessionInterface, res: Response) => {
   try {
     if (!req.user) {
       throw TryError("Unauthorized", 401);
     }
     const { id } = req.user;
-    const hotels = await HotelService.getOwnerHotel(id.toString());
+    const hotels = await HotelService.getOwnerHotels(id.toString());
 
     res
       .status(200)

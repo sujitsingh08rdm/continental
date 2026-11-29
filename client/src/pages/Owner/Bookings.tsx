@@ -1,14 +1,4 @@
-import {
-  CheckCircle,
-  Clock,
-  XCircle,
-  CircleHelp,
-  MapPin,
-  User,
-  Calendar,
-  CreditCard,
-  Trash,
-} from "lucide-react";
+import { MapPin, User, Calendar, CreditCard, Trash } from "lucide-react";
 import moment from "moment";
 import httpRequest from "../../utils/httpRequest.js";
 import { useEffect, useState } from "react";
@@ -60,7 +50,7 @@ const Bookings = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 py-32">
+    <div className="min-h-screen bg-gray-50 py-8">
       <div className="max-w-7xl mx-auto px-4">
         {/* Header */}
         <div className="text-center mb-12">
