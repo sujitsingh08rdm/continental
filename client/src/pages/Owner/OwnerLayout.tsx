@@ -4,6 +4,7 @@ import {
   LogOut,
   Building2,
   ClipboardCheck,
+  BotMessageSquare,
 } from "lucide-react";
 import { useContext } from "react";
 import { AppContext } from "../../context/AppContext";
@@ -50,6 +51,11 @@ const OwnerLayout = () => {
       name: "Bookings",
       path: "/owner/bookings",
       icon: ClipboardCheck,
+    },
+    {
+      name: "Ai Chat",
+      path: "/owner/ai-chat",
+      icon: BotMessageSquare,
     },
   ];
 

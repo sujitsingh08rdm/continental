@@ -17,7 +17,6 @@ const AllRooms = () => {
       const { data } = await httpRequest.get("/api/room/get");
       if (data.success) {
         setRoomData(data.ownerRooms);
-        toast.success(data.message);
       } else {
         toast.error(data.message);
       }
@@ -37,7 +36,6 @@ const AllRooms = () => {
     try {
       const { data } = await httpRequest.delete(`/api/room/delete/${id}`);
       if (data.success) {
-        toast.success(data.message);
         fetchOwnerRooms();
       } else {
         toast.error(data.message);

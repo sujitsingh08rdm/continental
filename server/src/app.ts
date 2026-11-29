@@ -18,6 +18,7 @@ import UserRouter from "./routes/user.routes";
 import HotelRouter from "./routes/hotel.routes";
 import RoomRouter from "./routes/room.routes";
 import BookingRouter from "./routes/booking.routes";
+import AiRouter from "./ai/ai.router";
 
 const app = express();
 
@@ -37,6 +38,7 @@ app.use("/api/auth", UserRouter);
 app.use("/api/hotel", HotelRouter);
 app.use("/api/room", RoomRouter);
 app.use("/api/booking", BookingRouter);
+app.use("/api/ai", AiRouter);
 
 /* Server */
 const PORT = process.env.PORT || 8080;

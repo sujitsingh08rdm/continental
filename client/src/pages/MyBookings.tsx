@@ -1,14 +1,4 @@
-import {
-  CheckCircle,
-  Clock,
-  XCircle,
-  CircleHelp,
-  MapPin,
-  User,
-  Calendar,
-  CreditCard,
-  Trash,
-} from "lucide-react";
+import { MapPin, User, Calendar, CreditCard, Trash } from "lucide-react";
 import moment from "moment";
 import { useContext, useEffect, useState } from "react";
 import { AppContext } from "../context/AppContext.js";
