@@ -4,8 +4,10 @@ import { AuthMiddleware, isOwner } from "../middlewares/auth.middleware";
 import {
   addRoom,
   deleteRoom,
+  editRoom,
   getAllRooms,
   getOwnerRooms,
+  searchRoomByKeyword,
 } from "../controllers/room.controller";
 
 const RoomRouter = Router();
@@ -17,8 +19,10 @@ RoomRouter.post(
   isOwner,
   addRoom,
 );
+RoomRouter.put("/update/:roomId", AuthMiddleware, isOwner, editRoom);
 RoomRouter.get("/get", AuthMiddleware, isOwner, getOwnerRooms);
+RoomRouter.get("/search", AuthMiddleware, searchRoomByKeyword);
 RoomRouter.get("/get-all", getAllRooms);
-RoomRouter.delete("/delete/:roomId", AuthMiddleware, deleteRoom);
+RoomRouter.delete("/delete/:roomId", AuthMiddleware, isOwner, deleteRoom);
 
 export default RoomRouter;

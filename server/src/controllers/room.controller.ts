@@ -37,6 +37,26 @@ export const addRoom = async (req: Request, res: Response) => {
   }
 };
 
+// edit a new room
+export const editRoom = async (req: SessionInterface, res: Response) => {
+  try {
+    if (!req.user) {
+      throw TryError("Unauthorized", 401);
+    }
+    const { id } = req.user;
+    if (!id) {
+      throw TryError("Unauthorized", 401);
+    }
+
+    const payload = req.body;
+    const { roomId } = req.params;
+    const result = await RoomService.editRoom(roomId, payload);
+    res.status(200).json({ ...result, success: true });
+  } catch (error) {
+    CatchError(error, res);
+  }
+};
+
 // get owner room
 export const getOwnerRooms = async (req: SessionInterface, res: Response) => {
   try {
@@ -61,6 +81,27 @@ export const getAllRooms = async (_req: Request, res: Response) => {
     res
       .status(200)
       .json({ rooms, success: true, message: "Owner Rooms Fetched" });
+  } catch (error) {
+    CatchError(error, res);
+  }
+};
+
+// Search room by Keyword room
+export const searchRoomByKeyword = async (
+  req: SessionInterface,
+  res: Response,
+) => {
+  try {
+    if (!req.user) {
+      throw TryError("Unauthorized", 401);
+    }
+    const { id } = req.user;
+    const rooms = await RoomService.searchRoomByKeyword(
+      id.toString(),
+      req.query.keyword as string,
+    );
+
+    res.status(200).json({ rooms, success: true, message: "Rooms Fetched" });
   } catch (error) {
     CatchError(error, res);
   }

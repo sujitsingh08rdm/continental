@@ -13,6 +13,12 @@ import httpRequest from "../../utils/httpRequest";
 import AllHotels from "./AllHotels";
 import RegisterHotel from "./RegisterHotel";
 import Bookings from "./Bookings";
+import EditHotel from "./AiComponent/EditHotel";
+import DeleteHotel from "./AiComponent/DeleteHotel";
+import AllRooms from "./AllRooms";
+import AddRoom from "./AddRoom";
+import EditRoom from "./AiComponent/EditRoom";
+import DeleteRoom from "./AiComponent/DeleteRoom";
 
 type Message = {
   id: number;
@@ -21,10 +27,10 @@ type Message = {
 };
 
 const suggestions = [
-  "How can I cancel my booking?",
-  "What is your refund policy?",
-  "How do I modify my reservation?",
-  "Can I check my booking status?",
+  "Show All Registered Hotel?",
+  "I Want to Register a Hotel?",
+  "Need to Edit Hotel details?",
+  "Show all booking status?",
 ];
 
 const initialMessages: Message[] = [
@@ -49,13 +55,6 @@ const AiChat = () => {
       behavior: "smooth",
     });
   }, [messages, isLoading]);
-
-  // Replace this function with your actual AI API integration.
-  //   const getAIResponse = async (message: string): Promise<string> => {
-  //     await new Promise((resolve) => setTimeout(resolve, 1500));
-
-  //     return `Thanks for reaching out! 😊\n\nRegarding **"${message}"**, I'd be happy to help you.\n\nYou can manage your hotel reservations from your **My Bookings** section. If you need assistance with a specific reservation, please share your booking details.`;
-  //   };
 
   const handleSendMessage = async (text?: string) => {
     const message = (text ?? input).trim();
@@ -89,6 +88,18 @@ const AiChat = () => {
         content = <RegisterHotel />;
       } else if (data.type === "SHOW_ALL_BOOKINGS") {
         content = <Bookings />;
+      } else if (data.type === "EDIT_HOTEL") {
+        content = <EditHotel />;
+      } else if (data.type === "DELETE_HOTEL") {
+        content = <DeleteHotel />;
+      } else if (data.type === "ALL_ROOMS") {
+        content = <AllRooms />;
+      } else if (data.type === "CREATE_ROOM") {
+        content = <AddRoom />;
+      } else if (data.type === "EDIT_ROOM") {
+        content = <EditRoom />;
+      } else if (data.type === "DELETE_ROOM") {
+        content = <DeleteRoom />;
       } else {
         content = "Sorry, I couldn't understand the response.";
       }

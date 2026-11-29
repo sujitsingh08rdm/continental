@@ -1,4 +1,3 @@
-import { ObjectId } from "mongoose";
 import { Hotel } from "../models/hotel.model";
 
 export const registerHotel = async (payload: any) => {
@@ -30,6 +29,27 @@ export const getOwnerHotels = async (id: string) => {
 export const getHotels = async () => {
   try {
     const hotels = await Hotel.find().populate("owner", "name email");
+    return hotels;
+  } catch (error) {
+    if (error instanceof Error) {
+      throw new Error(error.message);
+    }
+    throw error;
+  }
+};
+
+export const searchHotelByKeyword = async (
+  ownerId: string,
+  keyword: string,
+) => {
+  try {
+    const hotels = await Hotel.find({
+      owner: ownerId,
+      $or: [
+        { hotelName: { $regex: keyword, $options: "i" } },
+        { hotelAddress: { $regex: keyword, $options: "i" } },
+      ],
+    });
     return hotels;
   } catch (error) {
     if (error instanceof Error) {
