@@ -117,3 +117,56 @@ export const tools = [
     },
   },
 ];
+
+export const userTools = [
+  {
+    type: "function",
+    function: {
+      name: "getHotels",
+      description: "Get all hotels",
+      parameters: {
+        type: "object",
+        properties: {},
+        required: [],
+      },
+    },
+  },
+  {
+    type: "function",
+    function: {
+      name: "showBookings",
+      description:
+        "call this function whenever user wants to view, see, record or check boooking they made",
+      parameters: {
+        type: "object",
+        properties: {},
+        required: [],
+      },
+    },
+  },
+  {
+    type: "function",
+    function: {
+      name: "searchHotelOrRoom",
+      description:
+        "Call this function whenever the user wants to book, reserve, find, or search for a hotel or room. This function opens the interactive hotel and room booking interface on the frontend.",
+      parameters: {
+        type: "object",
+        properties: {},
+        required: [],
+      },
+    },
+  },
+  {
+    type: "function",
+    function: {
+      name: "getRooms",
+      description: "Get all hotels",
+      paraemters: {
+        type: "object",
+        properties: {},
+        required: [],
+      },
+    },
+  },
+];

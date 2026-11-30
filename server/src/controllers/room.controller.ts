@@ -107,6 +107,21 @@ export const searchRoomByKeyword = async (
   }
 };
 
+export const searchRoomByKeywordUser = async (
+  req: SessionInterface,
+  res: Response,
+) => {
+  try {
+    const rooms = await RoomService.searchRoomByKeywordUser(
+      req.query.keyword as string,
+    );
+
+    res.status(200).json({ rooms, success: true, message: "Rooms Fetched" });
+  } catch (error) {
+    CatchError(error, res);
+  }
+};
+
 // delete room
 export const deleteRoom = async (req: Request, res: Response) => {
   try {

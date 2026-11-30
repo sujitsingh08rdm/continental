@@ -1,6 +1,16 @@
 import { Hotel } from "../models/hotel.model";
 import { Room } from "../models/room.model";
 
+interface RecommendHotelsParams {
+  location: string;
+  budget: number;
+  persons: number;
+  checkInDate?: string;
+  checkOutDate?: string;
+  roomType?: string;
+  amenities?: string[];
+}
+
 export const addRoom = async (payload: any) => {
   try {
     await Room.create(payload);
@@ -83,6 +93,51 @@ export const searchRoomByKeyword = async (userId: string, keyword: string) => {
       hotel: { $in: hotelIds },
       roomType: searchRegex,
     }).populate("hotel", "hotelName");
+
+    return rooms;
+  } catch (error) {
+    if (error instanceof Error) {
+      throw new Error(error.message);
+    }
+    throw error;
+  }
+};
+
+export const searchRoomByKeywordUser = async (keyword: string) => {
+  try {
+    const searchTerms = keyword.trim().split(/\s+/);
+
+    const rooms = await Room.aggregate([
+      {
+        $lookup: {
+          from: Hotel.collection.name,
+          localField: "hotel",
+          foreignField: "_id",
+          as: "hotel",
+        },
+      },
+      {
+        $unwind: "$hotel",
+      },
+      {
+        $match: {
+          $and: searchTerms.map((term) => {
+            const regex = new RegExp(
+              term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"),
+              "i",
+            );
+
+            return {
+              $or: [
+                { roomType: regex },
+                { "hotel.hotelName": regex },
+                { "hotel.hotelAddress": regex },
+              ],
+            };
+          }),
+        },
+      },
+    ]);
 
     return rooms;
   } catch (error) {

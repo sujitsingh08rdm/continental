@@ -21,7 +21,7 @@ HotelRouter.post(
 );
 HotelRouter.get("/get", AuthMiddleware, isOwner, getOwnerHotels);
 HotelRouter.get("/get-all", getHotels);
-HotelRouter.get("/search", AuthMiddleware, searchHotelByKeyword);
+HotelRouter.get("/search", AuthMiddleware, isOwner, searchHotelByKeyword);
 HotelRouter.put("/update/:hotelId", AuthMiddleware, isOwner, updateHotel);
 HotelRouter.delete("/delete/:hotelId", AuthMiddleware, isOwner, deleteHotel);
 

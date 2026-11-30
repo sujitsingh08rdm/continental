@@ -20,6 +20,7 @@ import AddRoom from "./pages/Owner/AddRoom";
 import Bookings from "./pages/Owner/Bookings";
 import Loader from "./components/Loader";
 import AiChat from "./pages/Owner/AiChat";
+import UserAiChat from "./pages/UserAiChat";
 
 function App() {
   const context = useContext(AppContext);
@@ -43,6 +44,7 @@ function App() {
         <Route path="/about" element={<About />} />
         <Route path="/my-bookings" element={<MyBookings />} />
         <Route path="/loader/:nextUrl" element={<Loader />} />
+        <Route path="ai-chat" element={<UserAiChat />} />
 
         <Route path="/owner" element={owner ? <OwnerLayout /> : <Login />}>
           <Route index element={<AllHotels />} />

@@ -7,3 +7,10 @@ export const chat = async (req: Request, res: Response) => {
 
   res.json(chatRes);
 };
+
+export const userChat = async (req: Request, res: Response) => {
+  const { prompt } = req.body;
+  const chatRes = await AiService.userChat(prompt);
+
+  res.json(chatRes);
+};

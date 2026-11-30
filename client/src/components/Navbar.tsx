@@ -1,8 +1,7 @@
 import { useContext, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { Menu, X } from "lucide-react";
+import { Menu, User, X } from "lucide-react";
 import { AppContext } from "../context/AppContext";
-import { assets } from "../assets/assets.js";
 import toast from "react-hot-toast";
 import httpRequest from "../utils/httpRequest.js";
 import ClientCatchError from "../utils/ClientCatchError.js";
@@ -88,10 +87,9 @@ const Navbar = () => {
       <div className="hidden md:flex items-center gap-4">
         {user ? (
           <div className="relative group inline-block">
-            <img
-              src={assets.profile_icon}
-              className="h-12 w-12 rounded-full cursor-pointer"
-            />
+            <div className="bg-indigo-600 text-indigo-100 border-2 rounded-full p-2">
+              <User />
+            </div>
             {/* dropdown menu */}
             <div className="absolute right-0 w-40 bg-white shadow-lg rounded-md  opacity-0 group-hover:opacity-100 group-hover:visible invisible transition duration-300 z-50">
               <ul className="py-2">
@@ -101,6 +99,14 @@ const Navbar = () => {
                     className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
                   >
                     My Booking
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    to="/ai-chat"
+                    className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
+                  >
+                    Ai Chat
                   </Link>
                 </li>
                 <li onClick={logout}>
@@ -187,10 +193,9 @@ const Navbar = () => {
           <>
             {" "}
             <div className="relative group inline-block">
-              <img
-                src={assets.profile_icon}
-                className="h-12 w-12 rounded-full cursor-pointer"
-              />
+              <div className="bg-indigo-600 text-indigo-100 border-2 rounded-full p-2">
+                <User />
+              </div>
             </div>
             {/* dropdown menu */}
             <ul>
@@ -200,6 +205,14 @@ const Navbar = () => {
                   className="block px-4 py-2 text-gray-700 hover:bg-gray-100"
                 >
                   My Booking
+                </Link>
+              </li>
+              <li>
+                <Link
+                  to="/ai-chat"
+                  className="block px-4 py-2 text-gray-700 hover:bg-gray-100"
+                >
+                  Ai Chat
                 </Link>
               </li>
               <li onClick={logout}>
